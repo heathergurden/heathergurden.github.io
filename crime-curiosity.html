@@ -297,7 +297,8 @@
     <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-slate-200 transition-all">
         <div class="max-w-5xl mx-auto px-6">
             <div class="flex items-center justify-between h-16">
-                <a href="index.html#home" class="group flex items-center space-x-2.5">
+                <!-- Brand / Name -->
+                <a href="#home" class="group flex items-center space-x-2.5">
                     <div class="w-8 h-8 rounded bg-obsidian flex items-center justify-center text-white font-display font-bold text-sm group-hover:bg-royal-600 transition-colors">
                         HG
                     </div>
@@ -306,35 +307,49 @@
                     </span>
                 </a>
 
+                <!-- Right-Aligned Navigation -->
                 <div class="hidden md:flex items-center space-x-8">
                     <nav class="flex items-center space-x-7 text-sm font-medium text-slate-600">
                         <a href="index.html#home" class="hover:text-royal-600 transition-colors">Home</a>
-                        <a href="index.html#portfolio" class="hover:text-royal-600 transition-colors">My Work</a>
                         <a href="index.html#about" class="hover:text-royal-600 transition-colors">About Me</a>
+                        <a href="index.html#portfolio" class="hover:text-royal-600 transition-colors">My Work</a>
                         <a href="index.html#contact" class="hover:text-royal-600 transition-colors">Contact</a>
                     </nav>
+
+                    <a href="images/hg_resume.pdf" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded bg-royal-600 text-white hover:bg-royal-700 transition-colors">
+                        <span>Resume</span>
+                    </a>
                 </div>
 
+                <!-- Mobile menu button -->
                 <div class="flex md:hidden">
-                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="p-2 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
         </div>
 
+        <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 bg-white px-6 pt-2 pb-5 space-y-3">
-            <a href="index.html#home" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Home</a>
-            <a href="index.html#portfolio" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">My Work</a>
-            <a href="index.html#about" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">About Me</a>
-            <a href="index.html#contact" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Contact</a>
+            <a href="index.html#home" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Home</a>
+            <a href="index.html#about" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">About Me</a>
+            <a href="index.html#portfolio" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">My Work</a>
+            <a href="index.html#contact" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Contact</a>
+            <div class="pt-2 border-t border-slate-100">
+                <a href="images/hg_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-1.5 w-full py-2.5 text-xs font-semibold rounded bg-royal-600 text-white">
+                    <span>Resume</span>
+                </a>
         </div>
     </header>
 
     <main id="top">
 
-        <!-- PROJECT HEADER + INFOGRAPHIC VIEWER -->
-        <section class="bg-slate-50 border-b border-slate-200 pt-14 pb-20">
+        <!-- PROJECT HEADER -->
+        <section class="bg-slate-50 border-b border-slate-200 pt-14" style="padding-bottom: 3rem;">
             <div class="max-w-5xl mx-auto px-6 space-y-6">
 
                 <!-- Breadcrumb -->
@@ -356,8 +371,75 @@
                         Data Storytelling • Data Analysis • Data Visualization • Research Design
                     </p>
                 </div>
+            </div>
+        </section>
+        <!-- AT A GLANCE -->
+        <section class="bg-obsidian text-white" style="padding-top: 3.5rem; padding-bottom: 5rem;">
+            <div class="max-w-5xl mx-auto px-6">
+                <h2 class="text-2xl font-extrabold tracking-tight text-white mb-10">At a Glance</h2>
 
-                <!-- Infographic Viewer -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Challenge</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            A 2024 YouGov survey found that most Americans believe true-crime entertainment makes people more vigilant. If that is true, do people in higher-crime areas search for it more?
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Approach</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Using the 2022 Moscow murders as a case, I compared Idaho State Police crime rates with Google search interest for "murder" across ten Idaho cities and told the story in a scrolling infographic.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Result</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            The data showed only a weak relationship, so the infographic reports that finding rather than the one I expected.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Metrics Row -->
+                <div class="stats-grid-3 pt-6 border-t border-slate-800" style="margin-top: 3rem;">
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">10</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Idaho cities</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">2</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Public datasets</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">63%</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Survey claim tested</p>
+                    </div>
+                </div>
+
+                <!-- Tools Row -->
+                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row gap-4" style="margin-top: 3rem;">
+                    <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold pt-2" style="min-width: 5rem;">Tools Used</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="sheet" class="w-3.5 h-3.5 text-blue-400"></i><span>Microsoft Excel</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="presentation" class="w-3.5 h-3.5 text-blue-400"></i><span>Microsoft PowerPoint</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="trending-up" class="w-3.5 h-3.5 text-blue-400"></i><span>Google Trends</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="database" class="w-3.5 h-3.5 text-blue-400"></i><span>Idaho State Police NIBRS Data</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Infographic Viewer -->
+        <section class="bg-slate-50 border-b border-slate-200 pt-14" style="padding-bottom: 3rem;">
+            <div class="max-w-5xl mx-auto px-6 space-y-6">
+
                 <div class="flex items-center justify-between gap-4" style="padding-top: 1.5rem;">
                     <p class="text-xs text-slate-500"></p>
                     <a href="images/crime/crime-curiosity-idaho.pdf" target="_blank" rel="noopener noreferrer"
@@ -474,68 +556,6 @@
             </div>
         </section>
 
-        <!-- AT A GLANCE -->
-        <section class="bg-obsidian text-white py-20">
-            <div class="max-w-5xl mx-auto px-6">
-                <h2 class="text-2xl font-extrabold tracking-tight text-white mb-10">At a Glance</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <div class="space-y-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Problem</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            A 2024 YouGov survey found that most Americans believe true-crime entertainment makes people more vigilant. If that is true, do people in higher-crime areas search for it more?
-                        </p>
-                    </div>
-                    <div class="space-y-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Approach</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            Using the 2022 Moscow murders as a case, I compared Idaho State Police crime rates with Google search interest for "murder" across ten Idaho cities and told the story in a scrolling infographic.
-                        </p>
-                    </div>
-                    <div class="space-y-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Result</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            The data showed only a weak relationship, so the infographic reports that finding rather than the one I expected.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Metrics Row -->
-                <div class="stats-grid-3 pt-6 border-t border-slate-800" style="margin-top: 3rem;">
-                    <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">10</p>
-                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Idaho cities</p>
-                    </div>
-                    <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">2</p>
-                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Public datasets</p>
-                    </div>
-                    <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">63%</p>
-                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Survey claim tested</p>
-                    </div>
-                </div>
-
-                <!-- Tools Row -->
-                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row gap-4" style="margin-top: 3rem;">
-                    <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold pt-2" style="min-width: 5rem;">Tools Used</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
-                            <i data-lucide="sheet" class="w-3.5 h-3.5 text-blue-400"></i><span>Microsoft Excel</span>
-                        </span>
-                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
-                            <i data-lucide="presentation" class="w-3.5 h-3.5 text-blue-400"></i><span>Microsoft PowerPoint</span>
-                        </span>
-                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
-                            <i data-lucide="trending-up" class="w-3.5 h-3.5 text-blue-400"></i><span>Google Trends</span>
-                        </span>
-                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
-                            <i data-lucide="database" class="w-3.5 h-3.5 text-blue-400"></i><span>Idaho State Police NIBRS Data</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- KEY DECISIONS -->
         <section class="bg-white py-20 border-b border-slate-200">
@@ -550,7 +570,7 @@
                         <p class="font-display text-2xl font-extrabold text-royal-600">01</p>
                         <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Reporting the finding I didn't expect</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            I expected higher crime to mean more searching, but the scatter plot didn't support it. Rather than force the story, I let the evidence lead and built the infographic around what the data actually showed.
+                           I went into this project expecting a clear story: if true crime makes people feel more vigilant, residents of higher-crime cities should search for it more. When I plotted each city's crime rate against its search interest, the trendline was almost flat. I could have reframed the question until the data cooperated, but that would have misled readers. Instead, I rebuilt the final panel around the weak relationship and stated plainly that crime levels did not predict curiosity in this case. I treat data as evidence to report honestly, especially when it doesn't support the answer a stakeholder, or I, hoped to see.
                         </p>
                     </article>
 
@@ -558,7 +578,7 @@
                         <p class="font-display text-2xl font-extrabold text-royal-600">02</p>
                         <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Explaining what the data really measures</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Google Trends shows relative popularity on a 0 to 100 scale, not search counts. I explained that to readers in plain language and treated search interest as a signal of curiosity, not a count of people.
+                            Google Trends is easy to misread. Its scores show how popular a search term was relative to its own peak on a 0 to 100 scale, not how many people searched. A reader who assumes Coeur d'Alene's high score means the most total searches would draw the wrong conclusion. I added a plain-language explanation beside the chart and described search interest as a signal of curiosity rather than a head count. Translating a technical measure into terms a general audience can use correctly is the same skill I rely on when I train attorneys and staff on new systems.
                         </p>
                     </article>
 
@@ -566,7 +586,7 @@
                         <p class="font-display text-2xl font-extrabold text-royal-600">03</p>
                         <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Telling a real tragedy responsibly</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Because the story centers on real victims, I kept the focus on public events, left out names and images, and cited every data source directly under its chart.
+                            This story centers on four students whose deaths drew national attention, and a data project about search behavior could easily feel exploitative. I kept the focus on public events from the investigation timeline, left out the victims' names and images, and placed a source citation directly under each chart so readers could verify every number. These choices reflect how I handle sensitive content: accurate, sourced, and respectful of the people behind the data.
                         </p>
                     </article>
                 </div>

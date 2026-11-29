@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instructional design case study: an Excel Practice Challenge that turned instructor-led training into a reusable, hands-on learning experience on SharePoint.">
+    <title>Experiential Excel Training Program | Heather Gurden</title>
+    <!-- CSS -->
+    <link href="./output.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #111827;
+            background-color: #FFFFFF;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Minimalist scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+        /* Page-specific layout helpers (not in output.css yet) */
+        .stats-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+        @media (min-width: 40rem) {
+            .stats-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        /* ---------- Screenshot viewer (same pattern as the infographic viewer) ---------- */
+        .info {
+            display: grid;
+            grid-template-columns: 1fr;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.75rem;
+            background: #FFFFFF;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+        }
+        @media (min-width: 48rem) {
+            .info { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+        }
+        .info-stage {
+            position: relative;
+            background: #F1F5F9;
+            background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .info-scroll {
+            height: min(38rem, 75vh);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scroll-behavior: smooth;
+            padding: 2rem 1.5rem;
+        }
+        .info-scroll::after {
+            content: "";
+            display: block;
+            height: calc(min(38rem, 75vh) * 0.45);
+        }
+        .info-scroll:focus-visible {
+            outline: 2px solid #2563EB;
+            outline-offset: -4px;
+        }
+        /* Browser-window frame around the SharePoint screenshot */
+        .info-page {
+            position: relative;
+            width: 100%;
+            max-width: 40rem;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 0.5rem;
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.06),
+                0 12px 28px -10px rgba(15, 23, 42, 0.28);
+            overflow: hidden;
+        }
+        .info-chrome {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .info-chrome span.dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: #CBD5E1;
+        }
+        .info-chrome span.url {
+            margin-left: 0.5rem;
+            flex: 1;
+            font-size: 0.6875rem;
+            color: #64748B;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 9999px;
+            padding: 0.125rem 0.625rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .info-shot {
+            position: relative;
+            aspect-ratio: 1518 / 2653;
+            background: #FFFFFF;
+        }
+        .info-shot::before {
+            content: "Screenshot";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.875rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #94A3B8;
+        }
+        .info-shot img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .info-stage::before,
+        .info-stage::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2rem;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 200ms;
+        }
+        .info-stage::before { top: 0; background: linear-gradient(#F1F5F9, rgba(241, 245, 249, 0)); }
+        .info-stage::after { bottom: 0; background: linear-gradient(rgba(241, 245, 249, 0), #F1F5F9); }
+        .info-stage.at-top::before { opacity: 0; }
+        .info-stage.at-end::after { opacity: 0; }
+
+        .info-guide {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid #F1F5F9;
+        }
+        @media (min-width: 48rem) {
+            .info-guide { border-top: 0; border-left: 1px solid #F1F5F9; }
+        }
+        .info-guide-head { padding: 1.25rem 1.5rem 0.75rem; }
+        .info-progress {
+            margin-top: 0.625rem;
+            height: 3px;
+            border-radius: 9999px;
+            background: #F1F5F9;
+            overflow: hidden;
+        }
+        .info-progress span {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: #2563EB;
+            border-radius: 9999px;
+            transition: width 120ms linear;
+        }
+        .info-list {
+            list-style: none;
+            margin: 0;
+            padding: 0 0.75rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .info-item {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            gap: 0.875rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            transition: background-color 150ms, border-color 150ms;
+        }
+        .info-item:hover { background: #F8FAFC; }
+        .info-item:focus-visible { outline: 2px solid #2563EB; outline-offset: 1px; }
+        .info-item[aria-current="true"] { background: #EFF6FF; border-color: #BFDBFE; }
+        .info-item-num {
+            flex: 0 0 auto;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 0.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            background: #F1F5F9;
+            color: #475569;
+            transition: background-color 150ms, color 150ms;
+        }
+        .info-item[aria-current="true"] .info-item-num { background: #2563EB; color: #FFFFFF; }
+        .info-item-title {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #0F172A;
+            line-height: 1.3;
+        }
+        .info-item-desc {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.75rem;
+            color: #64748B;
+            line-height: 1.5;
+        }
+        .info-bar {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.875rem 1.5rem;
+            border-top: 1px solid #F1F5F9;
+        }
+        .info-counter {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
+        }
+        .info-nav { display: flex; align-items: center; gap: 0.375rem; }
+        .info-btn {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            color: #0F172A;
+            cursor: pointer;
+            transition: background-color 150ms, color 150ms, opacity 150ms;
+        }
+        .info-btn:hover { background: #2563EB; color: #FFFFFF; border-color: #2563EB; }
+        .info-btn:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+        .info-btn[disabled] { opacity: 0.35; pointer-events: none; }
+        .info-full {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2563EB;
+            white-space: nowrap;
+            margin-left: 0.5rem;
+        }
+        .info-full:hover { color: #1D4ED8; }
+
+        /* Text version of the screenshot */
+        .info-text {
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            background: #FFFFFF;
+        }
+        .info-text summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.875rem 1.25rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+        .info-text summary::-webkit-details-marker { display: none; }
+        .info-text summary:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; border-radius: 0.5rem; }
+        .info-text summary .chev { transition: transform 150ms; color: #64748B; }
+        .info-text[open] summary .chev { transform: rotate(180deg); }
+        .info-text-body {
+            padding: 0 1.25rem 1.25rem;
+            font-size: 0.8125rem;
+            line-height: 1.65;
+            color: #475569;
+        }
+        .info-text-body h3 {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 1rem 0 0.25rem;
+        }
+        .info-text-body p { margin: 0; }
+
+        /* ---------- Learning design progression ---------- */
+        .path {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 48rem) {
+            .path { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+        }
+        .path-step {
+            position: relative;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            background: #FFFFFF;
+            padding: 1.25rem;
+        }
+        @media (min-width: 48rem) {
+            .path-step { border-radius: 0; border-right-width: 0; }
+            .path-step:first-child { border-radius: 0.5rem 0 0 0.5rem; }
+            .path-step:last-child { border-radius: 0 0.5rem 0.5rem 0; border-right-width: 1px; }
+            /* Arrow notch between steps */
+            .path-step:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: -0.5rem;
+                width: 1rem;
+                height: 1rem;
+                background: #FFFFFF;
+                border-top: 1px solid #E2E8F0;
+                border-right: 1px solid #E2E8F0;
+                transform: translateY(-50%) rotate(45deg);
+                z-index: 1;
+            }
+        }
+        .path-label {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94A3B8;
+        }
+        .path-meter {
+            margin-top: 0.75rem;
+            display: flex;
+            gap: 0.25rem;
+        }
+        .path-meter span {
+            height: 4px;
+            flex: 1;
+            border-radius: 9999px;
+            background: #E2E8F0;
+        }
+        .path-meter span.on { background: #2563EB; }
+        .outcome {
+            margin-top: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            border-left: 3px solid #2563EB;
+            padding-left: 1.5rem;
+        }
+        @media (min-width: 48rem) {
+            .outcome { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+        }
+
+        @media (max-width: 30rem) {
+            .info-scroll { padding: 1.25rem 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .info-scroll { scroll-behavior: auto; }
+            .info-progress span { transition: none; }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-royal-600 selection:text-white relative">
+
+    <!-- Global Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-slate-200 transition-all">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Name -->
+                <a href="index.html#home" class="group flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded bg-obsidian flex items-center justify-center text-white font-display font-bold text-sm group-hover:bg-royal-600 transition-colors">
+                        HG
+                    </div>
+                    <span class="font-display font-bold text-base text-slate-900 tracking-tight group-hover:text-royal-600 transition-colors">
+                        Heather Gurden
+                    </span>
+                </a>
+
+                <!-- Right-Aligned Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <nav class="flex items-center space-x-7 text-sm font-medium text-slate-600">
+                        <a href="index.html#home" class="hover:text-royal-600 transition-colors">Home</a>
+                        <a href="index.html#about" class="hover:text-royal-600 transition-colors">About Me</a>
+                        <a href="index.html#portfolio" class="hover:text-royal-600 transition-colors">My Work</a>
+                        <a href="index.html#contact" class="hover:text-royal-600 transition-colors">Contact</a>
+                    </nav>
+
+                    <a href="images/hg_resume.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded bg-royal-600 text-white hover:bg-royal-700 transition-colors">
+                        <span>Resume</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="p-2 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 bg-white px-6 pt-2 pb-5 space-y-3">
+            <a href="index.html#home" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Home</a>
+            <a href="index.html#about" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">About Me</a>
+            <a href="index.html#portfolio" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">My Work</a>
+            <a href="index.html#contact" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Contact</a>
+            <div class="pt-2 border-t border-slate-100">
+                <a href="images/hg_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-1.5 w-full py-2.5 text-xs font-semibold rounded bg-royal-600 text-white">
+                    <span>Resume</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- PROJECT HEADER -->
+        <section class="bg-slate-50 border-b border-slate-200 pt-14" style="padding-bottom: 3rem;">
+            <div class="max-w-5xl mx-auto px-6 space-y-6">
+
+                <!-- Breadcrumb -->
+                <nav aria-label="Breadcrumb" class="flex items-center space-x-1.5 text-xs font-medium text-slate-500">
+                    <a href="index.html#portfolio" class="hover:text-royal-600 transition-colors">My Work</a>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    <span class="text-slate-900">Experiential Excel Training Program</span>
+                </nav>
+
+                <div class="space-y-4">
+                    <p class="text-xs font-bold uppercase tracking-widest text-pink-600">Instructional Design</p>
+                    <h1 class="text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
+                        Experiential Excel Training Program
+                    </h1>
+                    <p class="text-base text-slate-600 leading-relaxed max-w-xl">
+                        A self-paced Excel Practice Challenge that turned a live training session into a reusable, hands-on learning experience, so employees could prove a skill to themselves instead of just watching it.
+                    </p>
+                    <p class="text-[11px] font-medium text-royal-600">
+                        Learning Experience Design • Skills Development • Microsoft Excel • User Enablement
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AT A GLANCE -->
+        <section class="bg-obsidian text-white" style="padding-top: 3.5rem; padding-bottom: 5rem;">
+            <div class="max-w-5xl mx-auto px-6">
+                <h2 class="text-2xl font-extrabold tracking-tight text-white mb-10">At a Glance</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Challenge</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Software demonstrations can create false confidence. Understanding a feature while an instructor uses it is not the same as applying it alone at your desk a week later.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Approach</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            After teaching Excel tables and reporting, I built a practice challenge with workbooks, outcome-based instructions, the session recording, and a cheat sheet, all on one SharePoint page. Participants who submitted their finished practice work were entered into a gift card raffle.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Result</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            A reusable learning asset that extends the value of live training and gives the team a design pattern for other software topics.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Metrics Row -->
+                <div class="stats-grid-3 pt-6 border-t border-slate-800" style="margin-top: 3rem;">
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">4</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Practice workbooks</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">44 min</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Training recording</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">153</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Page views</p>
+                    </div>
+                </div>
+
+                <!-- Tools Row -->
+                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row gap-4" style="margin-top: 3rem;">
+                    <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold pt-2" style="min-width: 5rem;">Tools Used</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="sheet" class="w-3.5 h-3.5 text-blue-400"></i><span>Microsoft Excel</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="layout-template" class="w-3.5 h-3.5 text-blue-400"></i><span>SharePoint</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-400"></i><span>PDF Instructions</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="video" class="w-3.5 h-3.5 text-blue-400"></i><span>Training Recording</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshot Viewer -->
+        <section class="bg-slate-50 border-b border-slate-200 pt-14" style="padding-bottom: 3rem;">
+            <div class="max-w-5xl mx-auto px-6 space-y-6">
+
+                <div class="space-y-2" style="padding-top: 1.5rem;">
+                    <p class="text-xs font-bold uppercase tracking-widest text-pink-600">The Published Experience</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">One Page, Every Resource</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                        The challenge lives on an internal SharePoint page, shown here as a screenshot. Use the guide to jump to each part of the experience.
+                    </p>
+                </div>
+
+                <div class="info" id="info" role="region" aria-roledescription="screenshot viewer" aria-label="Excel Practice Challenge SharePoint page">
+                    <div class="info-stage at-top" id="info-stage">
+                        <div class="info-scroll" id="info-scroll" tabindex="0" aria-label="SharePoint page screenshot, scrollable">
+                            <div class="info-page">
+                                <div class="info-chrome" aria-hidden="true">
+                                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                    <span class="url">SharePoint · Knowledge and Learning Center · Excel Practice Challenge</span>
+                                </div>
+                                <div class="info-shot">
+                                    <img id="info-img" src="images/excel-practice/excelpractice.webp" width="1518" height="2653" loading="eager"
+                                         alt="Screenshot of the Excel Practice Challenge SharePoint page. A text version is available below the viewer.">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-guide">
+                        <div class="info-guide-head">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Inside the Page</p>
+                            <div class="info-progress" aria-hidden="true"><span id="info-progress"></span></div>
+                        </div>
+                        <!-- data-at = where the section starts, as a fraction of the screenshot's height -->
+                        <ol class="info-list" id="info-list">
+                            <li>
+                                <button type="button" class="info-item" data-at="0">
+                                    <span class="info-item-num">1</span>
+                                    <span>
+                                        <span class="info-item-title">Start Here</span>
+                                        <span class="info-item-desc">Three simple steps, plus a heads-up that some tasks describe the result without listing every click.</span>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="info-item" data-at="0.235">
+                                    <span class="info-item-num">2</span>
+                                    <span>
+                                        <span class="info-item-title">Practice Files &amp; Cheat Sheet</span>
+                                        <span class="info-item-desc">Challenge instructions, four practice workbooks, and a quick-reference cheat sheet in one library.</span>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="info-item" data-at="0.555">
+                                    <span class="info-item-num">3</span>
+                                    <span>
+                                        <span class="info-item-title">Refresher Recording</span>
+                                        <span class="info-item-desc">The full live session, embedded so learners can pause and try each technique in their files.</span>
+                                    </span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="info-item" data-at="0.826">
+                                    <span class="info-item-num">4</span>
+                                    <span>
+                                        <span class="info-item-title">Feedback Loop</span>
+                                        <span class="info-item-desc">An invitation to share what helped and request future practice topics.</span>
+                                    </span>
+                                </button>
+                            </li>
+                        </ol>
+                        <div class="info-bar">
+                            <p class="info-counter" id="info-counter">1 / 4</p>
+                            <div class="info-nav">
+                                <button type="button" class="info-btn" id="info-prev" aria-label="Previous section">
+                                    <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" class="info-btn" id="info-next" aria-label="Next section">
+                                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                </button>
+                                <a class="info-full" href="images/excel/excel-practice-challenge.webp" target="_blank" rel="noopener noreferrer">
+                                    <span>Full size</span>
+                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessible text version of the screenshot -->
+                <details class="info-text">
+                    <summary>
+                        <span>Read the page as text</span>
+                        <i data-lucide="chevron-down" class="chev w-4 h-4"></i>
+                    </summary>
+                    <div class="info-text-body">
+                        <h3>Start here</h3>
+                        <p>Excel is easiest to learn by doing. Learners download the practice files and challenge instructions, complete the challenge using the supplied workbooks, and check the cheat sheet whenever they need a reminder. The page explains that some instructions describe the result without listing every step, so learners practice recalling the right Excel feature and build confidence working independently.</p>
+
+                        <h3>What to expect</h3>
+                        <p>Practice with tables and reports, apply skills from the recorded training, work at your own pace, and use the cheat sheet as a quick reference.</p>
+
+                        <h3>Practice files</h3>
+                        <p>A document library holds the Excel Practice Challenge Steps PDF and four supporting workbooks: three report exports and a time entries workbook. A button below the library opens the cheat sheet.</p>
+
+                        <h3>Need a refresher?</h3>
+                        <p>The 44-minute recording of the live session, Working with Tables and Reports in Excel, is embedded on the page. Learners are encouraged to pause as needed and try each technique in their practice files.</p>
+
+                        <h3>Feedback</h3>
+                        <p>A closing banner thanks participants and invites them to email the Software Training team with feedback and ideas for future practice challenges.</p>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+        <!-- LEARNING DESIGN -->
+        <section class="bg-white py-20 border-b border-slate-200">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="mb-10 space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-pink-600">Learning Design</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">From Watching to Doing</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                        The experience moves learners through progressively greater independence. Success is measured by whether someone can apply the skill afterward, not by whether they attended.
+                    </p>
+                </div>
+
+                <ol class="path">
+                    <li class="path-step">
+                        <p class="path-label">Step 1</p>
+                        <h3 class="text-base font-bold text-slate-950 mt-1">Demonstration</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-2">I teach table and reporting features live, using the same kinds of reports learners will practice with.</p>
+                        <div class="path-meter" aria-label="Learner independence: 1 of 4"><span class="on"></span><span></span><span></span><span></span></div>
+                    </li>
+                    <li class="path-step">
+                        <p class="path-label">Step 2</p>
+                        <h3 class="text-base font-bold text-slate-950 mt-1">Guided Resource</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-2">The recording stays one click away, so learners can rewatch a technique and follow along.</p>
+                        <div class="path-meter" aria-label="Learner independence: 2 of 4"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+                    </li>
+                    <li class="path-step">
+                        <p class="path-label">Step 3</p>
+                        <h3 class="text-base font-bold text-slate-950 mt-1">Independent Practice</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-2">Outcome-based tasks state the result, not the clicks. Learners decide which feature applies.</p>
+                        <div class="path-meter" aria-label="Learner independence: 3 of 4"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+                    </li>
+                    <li class="path-step">
+                        <p class="path-label">Step 4</p>
+                        <h3 class="text-base font-bold text-slate-950 mt-1">Reference Material</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-2">A cheat sheet supports the work long after the challenge, right when the skill is needed.</p>
+                        <div class="path-meter" aria-label="Learner independence: 4 of 4"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+                    </li>
+                </ol>
+
+                <div class="outcome">
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Outcome</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            A single live session became a reusable learning asset. Employees can practice on their own schedule, revisit the recording when they get stuck, and keep the cheat sheet for everyday work.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Reinforcement</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            To encourage people to finish, participants who submitted their completed practice work were entered into a raffle for gift cards. The reward went to doing the work, not just showing up.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Beyond Excel</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            The same pattern of demonstration, guided resource, independent practice, and reference material can be applied to any software-training topic the firm rolls out next.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY DECISIONS -->
+        <section class="bg-slate-50 py-20 border-b border-slate-200">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="mb-10">
+                    <p class="text-xs font-bold uppercase tracking-widest text-pink-600 mb-2">Strategy Rationale</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">Key Decisions</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="border border-slate-200 rounded-lg bg-white p-6 space-y-3 transition-all hover:border-slate-400 hover:-translate-y-1 group">
+                        <p class="font-display text-2xl font-extrabold text-royal-600">01</p>
+                        <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Describing the result, not the clicks</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            The easy version of this challenge would have repeated my click-by-click instructions from class. Learners would finish it, but they would only be following directions again. Instead, some tasks describe the finished result and leave the method to the learner. To complete them, people have to recall the training and decide which Excel feature fits. I told learners about this up front on the page, so the extra effort feels intentional rather than like missing instructions. That moment of retrieval is where real confidence comes from.
+                        </p>
+                    </article>
+
+                    <article class="border border-slate-200 rounded-lg bg-white p-6 space-y-3 transition-all hover:border-slate-400 hover:-translate-y-1 group">
+                        <p class="font-display text-2xl font-extrabold text-royal-600">02</p>
+                        <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Putting every resource in one place</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Practice falls apart when learners have to hunt for files, the recording, and a reference guide in different locations. I built one SharePoint page that brings everything together in the order people need it: start-here steps, the practice library, the cheat sheet, the recording, and a way to give feedback. Each section answers one question a self-paced learner is likely to have, so nobody needs to email the training team just to get started.
+                        </p>
+                    </article>
+
+                    <article class="border border-slate-200 rounded-lg bg-white p-6 space-y-3 transition-all hover:border-slate-400 hover:-translate-y-1 group">
+                        <p class="font-display text-2xl font-extrabold text-royal-600">03</p>
+                        <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Measuring application, not attendance</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Attendance tells you who was in the room. It doesn't tell you who can build the report on their own the following week. I designed the challenge around that second question, with practice that gives learners honest feedback on what they can actually do. I also tied the incentive to the same goal: submitting finished practice work earned an entry into a gift card raffle, so the reward went to applying the skill rather than attending. Building it as a reusable asset also means the investment in one live session keeps paying off, and the structure can carry over to the next software rollout.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT PROJECT BAND -->
+        <section class="py-20 bg-obsidian text-slate-100 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b25_1px,transparent_1px),linear-gradient(to_bottom,#1e293b25_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none"></div>
+
+            <div class="max-w-5xl mx-auto px-6 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <p class="text-xs font-bold uppercase tracking-widest text-pink-600">Keep Exploring</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                        See More Selected Work
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Browse job aids, data stories, and communication strategy projects, or get in touch to talk about your next adoption challenge.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <!-- Next Project Card (TODO: point this at whichever page should follow in your project order) -->
+                    <a href="crime-curiosity.html" class="group flex items-center justify-between p-5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/60 hover:bg-slate-800/90 transition-all shadow-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                <i data-lucide="chart-scatter" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Next Project</div>
+                                <div class="font-display text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition-colors">Crime &amp; Curiosity in Idaho</div>
+                            </div>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500 group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all"></i>
+                    </a>
+
+                    <!-- Back to Portfolio Card -->
+                    <a href="index.html#portfolio" class="group flex items-center justify-between p-5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/60 hover:bg-slate-800/90 transition-all shadow-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all">
+                                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Portfolio</div>
+                                <div class="font-display text-sm sm:text-base font-bold text-white group-hover:text-blue-300 transition-colors">Back to Portfolio</div>
+                            </div>
+                        </div>
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500 group-hover:text-blue-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (same as index) -->
+    <footer class="bg-obsidian border-t border-slate-800/80 text-slate-400 py-8 text-xs">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Heather Gurden</p>
+            <div class="flex items-center space-x-6">
+                <a href="#top" class="text-blue-400 hover:text-blue-300 font-medium transition-colors">↑ Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Icons are decorative, so the page keeps working if the icon CDN is slow or blocked
+        if (window.lucide) lucide.createIcons();
+
+        // Mobile Menu Toggle & Auto-Close
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('hidden') === false;
+            mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Screenshot Viewer: section jumps + scroll tracking
+        (function () {
+            const stage = document.getElementById('info-stage');
+            const scroller = document.getElementById('info-scroll');
+            const img = document.getElementById('info-img');
+            const items = Array.from(document.querySelectorAll('#info-list .info-item'));
+            const prevBtn = document.getElementById('info-prev');
+            const nextBtn = document.getElementById('info-next');
+            const counter = document.getElementById('info-counter');
+            const progress = document.getElementById('info-progress');
+            const stops = items.map(it => parseFloat(it.dataset.at) || 0);
+            const total = items.length;
+            let index = 0;
+
+            // Pixel offset of a section inside the scroll frame
+            function offsetFor(i) {
+                const top = img.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+                return i === 0 ? 0 : Math.round(top + stops[i] * img.offsetHeight - 8);
+            }
+
+            function setActive(i) {
+                index = i;
+                items.forEach((it, n) => it.setAttribute('aria-current', n === i ? 'true' : 'false'));
+                counter.textContent = `${i + 1} / ${total}`;
+                prevBtn.disabled = i === 0;
+                nextBtn.disabled = i === total - 1;
+            }
+
+            function goTo(i) {
+                const next = Math.max(0, Math.min(total - 1, i));
+                setActive(next);
+                scroller.scrollTo({ top: offsetFor(next) });
+            }
+
+            function onScroll() {
+                const max = scroller.scrollHeight - scroller.clientHeight;
+                const y = scroller.scrollTop;
+                progress.style.width = max > 0 ? `${(y / max) * 100}%` : '0%';
+                stage.classList.toggle('at-top', y <= 2);
+                stage.classList.toggle('at-end', y >= max - 2);
+
+                // The last section is short, so treat the bottom of the frame as that section
+                let current = 0;
+                if (y >= max - 2) {
+                    current = total - 1;
+                } else {
+                    const probe = y + scroller.clientHeight * 0.3;
+                    stops.forEach((_, n) => { if (offsetFor(n) <= probe) current = n; });
+                }
+                if (current !== index) setActive(current);
+            }
+
+            items.forEach((item, i) => item.addEventListener('click', () => goTo(i)));
+            prevBtn.addEventListener('click', () => goTo(index - 1));
+            nextBtn.addEventListener('click', () => goTo(index + 1));
+            scroller.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            img.addEventListener('load', onScroll);
+
+            setActive(0);
+            onScroll();
+        })();
+    </script>
+</body>
+</html>

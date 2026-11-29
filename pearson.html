@@ -276,7 +276,8 @@
     <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-slate-200 transition-all">
         <div class="max-w-5xl mx-auto px-6">
             <div class="flex items-center justify-between h-16">
-                <a href="index.html#home" class="group flex items-center space-x-2.5">
+                <!-- Brand / Name -->
+                <a href="#home" class="group flex items-center space-x-2.5">
                     <div class="w-8 h-8 rounded bg-obsidian flex items-center justify-center text-white font-display font-bold text-sm group-hover:bg-royal-600 transition-colors">
                         HG
                     </div>
@@ -285,35 +286,49 @@
                     </span>
                 </a>
 
+                <!-- Right-Aligned Navigation -->
                 <div class="hidden md:flex items-center space-x-8">
                     <nav class="flex items-center space-x-7 text-sm font-medium text-slate-600">
                         <a href="index.html#home" class="hover:text-royal-600 transition-colors">Home</a>
-                        <a href="index.html#portfolio" class="hover:text-royal-600 transition-colors">My Work</a>
                         <a href="index.html#about" class="hover:text-royal-600 transition-colors">About Me</a>
+                        <a href="index.html#portfolio" class="hover:text-royal-600 transition-colors">My Work</a>
                         <a href="index.html#contact" class="hover:text-royal-600 transition-colors">Contact</a>
                     </nav>
+
+                    <a href="images/hg_resume.pdf" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold rounded bg-royal-600 text-white hover:bg-royal-700 transition-colors">
+                        <span>Resume</span>
+                    </a>
                 </div>
 
+                <!-- Mobile menu button -->
                 <div class="flex md:hidden">
-                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="p-2 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
         </div>
 
+        <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 bg-white px-6 pt-2 pb-5 space-y-3">
-            <a href="index.html#home" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Home</a>
-            <a href="index.html#portfolio" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">My Work</a>
-            <a href="index.html#about" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">About Me</a>
-            <a href="index.html#contact" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Contact</a>
+            <a href="index.html#home" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Home</a>
+            <a href="index.html#about" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">About Me</a>
+            <a href="index.html#portfolio" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">My Work</a>
+            <a href="index.html#contact" onclick="closeMobileMenu()" class="block py-2 text-slate-700 hover:text-royal-600 font-medium text-sm">Contact</a>
+            <div class="pt-2 border-t border-slate-100">
+                <a href="images/hg_resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-1.5 w-full py-2.5 text-xs font-semibold rounded bg-royal-600 text-white">
+                    <span>Resume</span>
+                </a>
         </div>
     </header>
 
     <main id="top">
 
         <!-- PROJECT HEADER + DOCUMENT VIEWER -->
-        <section class="bg-slate-50 border-b border-slate-200 pt-14 pb-20">
+        <section class="bg-slate-50 border-b border-slate-200 pt-14" style="padding-BOTTOM: 3REM;">
             <div class="max-w-5xl mx-auto px-6 space-y-6">
 
                 <!-- Breadcrumb -->
@@ -335,8 +350,72 @@
                         UX Design • Information Architecture • Web Strategy • Usability Planning
                     </p>
                 </div>
+            </div>
+        </section>
 
-                <!-- Document Viewer -->
+        <!-- AT A GLANCE -->
+        <section class="bg-obsidian text-white" style="padding-top: 3.5rem; padding-bottom: 5rem;">
+            <div class="max-w-5xl mx-auto px-6">
+                <h2 class="text-2xl font-extrabold tracking-tight text-white mb-10">At a Glance</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Challenge</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Davies Pearson, a fictional literature professor with a private collection of rare books, needed a web presence that earns a collector&rsquo;s trust before they ever ask about a book.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Approach</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            I developed a website proposal with homepage and interior page prototypes, a scope plan, a business narrative, a style guide, and a testing and maintenance plan.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Result</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            A site designed for credibility rather than inventory, ready for a developer to build exactly as designed.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Metrics Row -->
+                <div class="stats-grid-3 pt-6 border-t border-slate-800" style="margin-top: 3rem;">
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">~1,400</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Books in the collection</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">3</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Core visitor paths</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">6-part</p>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Proposal</p>
+                    </div>
+                </div>
+
+                <!-- Tools Row -->
+                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row gap-4" style="margin-top: 3rem;">
+                    <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold pt-2" style="min-width: 5rem;">Tools Used</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="figma" class="w-3.5 h-3.5 text-blue-400"></i><span>Figma</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="palette" class="w-3.5 h-3.5 text-blue-400"></i><span>Coolors.co</span>
+                        </span>
+                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-400"></i><span>Microsoft Word</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Document Viewer -->
+        <section class="bg-slate-50 border-b border-slate-200 pt-14" style="padding-BOTTOM: 3REM;">
+            <div class="max-w-5xl mx-auto px-6 space-y-6">
                 <div class="flex items-center justify-between gap-4" style="padding-top: 1.5rem;">
                     <p class="text-xs text-slate-500"></p>
                     <a href="images/pearson/pearson-proposal.pdf" target="_blank" rel="noopener noreferrer"
@@ -432,65 +511,6 @@
             </div>
         </section>
 
-        <!-- AT A GLANCE -->
-        <section class="bg-obsidian text-white py-20">
-            <div class="max-w-5xl mx-auto px-6">
-                <h2 class="text-2xl font-extrabold tracking-tight text-white mb-10">At a Glance</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <div class="space-y-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Problem</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            Davies Pearson, a fictional literature professor with a private collection of rare books, needed a web presence that earns a collector&rsquo;s trust before they ever ask about a book.
-                        </p>
-                    </div>
-                    <div class="space-y-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Approach</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            I developed a website proposal with homepage and interior page prototypes, a scope plan, a business narrative, a style guide, and a testing and maintenance plan.
-                        </p>
-                    </div>
-                    <div class="space-y-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Result</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            A site designed for credibility rather than inventory, ready for a developer to build exactly as designed.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Metrics Row -->
-                <div class="stats-grid-3 pt-6 border-t border-slate-800" style="margin-top: 3rem;">
-                    <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">~1,400</p>
-                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Books in the collection</p>
-                    </div>
-                    <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">3</p>
-                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Core visitor paths</p>
-                    </div>
-                    <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">6-part</p>
-                        <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mt-0.5">Proposal</p>
-                    </div>
-                </div>
-
-                <!-- Tools Row -->
-                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row gap-4" style="margin-top: 3rem;">
-                    <p class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold pt-2" style="min-width: 5rem;">Tools Used</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
-                            <i data-lucide="figma" class="w-3.5 h-3.5 text-blue-400"></i><span>Figma</span>
-                        </span>
-                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
-                            <i data-lucide="palette" class="w-3.5 h-3.5 text-blue-400"></i><span>Coolors.co</span>
-                        </span>
-                        <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded text-xs font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-200">
-                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-400"></i><span>Microsoft Word</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <!-- KEY DECISIONS -->
         <section class="bg-white py-20 border-b border-slate-200">
@@ -505,7 +525,7 @@
                         <p class="font-display text-2xl font-extrabold text-royal-600">01</p>
                         <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Designing for trust, not sales</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Collectors are cautious and need to trust a source before they act. I organized the site around three paths (judge Davies&rsquo;s credibility, browse the collection, and request a service), and every page ends with the same invitation to contact him.
+                            Collectors are cautious, and a rare book is a significant purchase, so they need to trust a dealer before they reach out. Davies's real asset is his expertise, not just his inventory. I organized the site around the three things a cautious collector needs to do: judge Davies's credibility, browse the collection, and request a service. Whichever path a visitor takes, every page ends with the same invitation to contact him, so the site consistently moves people toward a conversation. This is how I approach information architecture: I start with the user's goals and concerns, not with whatever content happens to exist.
                         </p>
                     </article>
 
@@ -513,7 +533,7 @@
                         <p class="font-display text-2xl font-extrabold text-royal-600">02</p>
                         <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Leaving features out on purpose</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            I cut e-commerce, a scanned digital library, and a blog. Davies works through relationships, not a shopping cart, and has little time for upkeep, so technology earns its place only where it helps, like a catalog that updates availability automatically.
+                            It would have been easy to fill the proposal with features like online checkout, a scanned digital library, and a blog. I cut all three. Davies works through relationships rather than a shopping cart, and as a working professor he has little time for upkeep, so each feature would have added cost and maintenance without serving his goals. I kept technology only where it reduced his workload, such as a catalog that updates availability automatically. Scoping a project around real needs, and clearly explaining what is out of scope and why, is something I do constantly as a project manager.
                         </p>
                     </article>
 
@@ -521,7 +541,7 @@
                         <p class="font-display text-2xl font-extrabold text-royal-600">03</p>
                         <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-royal-600 transition-colors">Planning to prove it and keep it current</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            The proposal includes moderated task testing and a first-click test with a 70 percent accuracy target, plus a maintenance plan with a clear owner. Drawing on my experience with intranet governance, I designed the site to stay accurate long after launch.
+                            A proposal is only a promise until it is tested. I included moderated task testing to watch real users try the three core paths, and a first-click test with a 70 percent accuracy target so success could be measured rather than assumed. I also wrote a maintenance plan that names a clear content owner, because a site that lists a sold book as available damages the trust it was built to earn. That plan draws directly on my experience establishing governance and content ownership for my firm's intranet, where I learned that content stays accurate only when someone owns it.
                         </p>
                     </article>
                 </div>
